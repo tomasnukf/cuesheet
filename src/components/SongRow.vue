@@ -14,7 +14,7 @@ const emit = defineEmits(['move-up', 'move-down', 'cues', 'edit', 'remove'])
 
 <template>
   <li class="song">
-    <span class="song-order">{{ index + 1 }}.</span>
+    <span class="song-order">{{ index + 1 }}</span>
     <span class="song-start">{{ formatTime(start) }}</span>
     <div class="song-main">
       <p class="song-title">{{ song.title }}</p>
@@ -64,14 +64,21 @@ const emit = defineEmits(['move-up', 'move-down', 'cues', 'edit', 'remove'])
 }
 
 .song-order {
-  color: var(--muted);
-  font-weight: 600;
-  text-align: right;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
 }
 
 .song-start,
 .song-duration {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
   font-size: 0.9rem;
 }
 

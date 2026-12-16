@@ -31,7 +31,9 @@ const dateText = computed(() => {
       <span v-if="active" class="show-flag">aktívna</span>
     </div>
     <p class="show-meta">{{ show.venue || 'bez miesta' }} · {{ dateText }}</p>
-    <p class="show-numbers">{{ songCountText }} · {{ formatTime(duration) }}</p>
+    <p class="show-numbers">
+      {{ songCountText }} · {{ formatTime(duration) }} z {{ show.slotMinutes }} min
+    </p>
     <div class="show-actions">
       <button v-if="!active" type="button" class="btn btn-small" @click="emit('select')">
         Vybrať
@@ -73,8 +75,10 @@ const dateText = computed(() => {
 
 .show-flag {
   color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .show-meta {
@@ -84,7 +88,7 @@ const dateText = computed(() => {
 }
 
 .show-numbers {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
   font-size: 0.85rem;
   margin-top: 10px;
 }

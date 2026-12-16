@@ -32,7 +32,7 @@ const emit = defineEmits(['confirm', 'cancel'])
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(5, 6, 9, 0.72);
 }
 
 .dialog {

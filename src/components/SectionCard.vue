@@ -25,7 +25,7 @@ defineProps({
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 20px;
 }
 
 .card-head {

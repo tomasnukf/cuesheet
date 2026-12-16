@@ -24,18 +24,21 @@ defineProps({
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 12px 16px;
+  padding: 14px 16px;
 }
 
 .tile-label {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .tile-value {
-  font-variant-numeric: tabular-nums;
-  font-size: 1.4rem;
+  font-family: var(--mono);
+  font-size: 1.6rem;
   font-weight: 600;
+  margin-top: 4px;
 }
 
 .tile-hint {

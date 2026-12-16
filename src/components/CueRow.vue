@@ -1,5 +1,6 @@
 <script setup>
 import { formatTime } from '../utils/time'
+import TypeBadge from './TypeBadge.vue'
 
 defineProps({
   cue: { type: Object, required: true },
@@ -14,6 +15,7 @@ const emit = defineEmits(['edit', 'remove'])
   <li class="cue" :class="{ late }">
     <span class="cue-time">{{ formatTime(cue.time) }}</span>
     <span class="cue-absolute">{{ formatTime(songStart + cue.time) }}</span>
+    <TypeBadge :type="cue.type" />
     <div class="cue-main">
       <p class="cue-name">{{ cue.name }}</p>
       <p v-if="cue.note || late" class="cue-note">
@@ -33,7 +35,7 @@ const emit = defineEmits(['edit', 'remove'])
 <style scoped>
 .cue {
   display: grid;
-  grid-template-columns: 56px 64px 1fr auto;
+  grid-template-columns: 56px 64px auto 1fr auto;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
@@ -48,7 +50,7 @@ const emit = defineEmits(['edit', 'remove'])
 
 .cue-time,
 .cue-absolute {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
   font-size: 0.9rem;
 }
 
@@ -78,7 +80,7 @@ const emit = defineEmits(['edit', 'remove'])
 
 @media (max-width: 760px) {
   .cue {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 56px auto 1fr;
   }
 
   .cue-absolute {

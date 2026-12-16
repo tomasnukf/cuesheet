@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, ref, watch } from 'vue'
+import { cueTypes } from '../utils/cueTypes'
 import { formatTime } from '../utils/time'
 import DurationInput from './DurationInput.vue'
 
@@ -10,12 +11,13 @@ const props = defineProps({
 
 const emit = defineEmits(['save', 'cancel'])
 
-const form = reactive({ name: '', time: 0, note: '' })
+const form = reactive({ name: '', time: 0, type: 'color', note: '' })
 const error = ref('')
 
 function fill(cue) {
   form.name = cue ? cue.name : ''
   form.time = cue ? cue.time : 0
+  form.type = cue ? cue.type : 'color'
   form.note = cue ? cue.note : ''
   error.value = ''
 }
@@ -34,7 +36,7 @@ function submit() {
     return
   }
 
-  emit('save', { name, time: form.time, note: form.note.trim() })
+  emit('save', { name, time: form.time, type: form.type, note: form.note.trim() })
 
   if (!props.cue) fill(null)
 }
@@ -48,6 +50,14 @@ function submit() {
         <input v-model="form.name" type="text" placeholder="napr. Strobo na bicie" />
       </label>
       <DurationInput v-model="form.time" label="Čas v skladbe" />
+      <label class="field">
+        <span>Typ</span>
+        <select v-model="form.type">
+          <option v-for="type in cueTypes" :key="type.id" :value="type.id">
+            {{ type.label }}
+          </option>
+        </select>
+      </label>
       <label class="field">
         <span>Poznámka</span>
         <input v-model="form.note" type="text" placeholder="nepovinné" />

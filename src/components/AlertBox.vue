@@ -21,7 +21,7 @@ defineProps({
   border-radius: var(--radius-small);
   padding: 10px 14px;
   font-size: 0.925rem;
-  background: var(--panel);
+  background: var(--panel-2);
 }
 
 .alert-info {

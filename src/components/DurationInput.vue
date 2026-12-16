@@ -61,7 +61,7 @@ const secondsPart = computed({
 
 .duration-fields input {
   width: 68px;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
 }
 
 .duration-unit {
