@@ -11,6 +11,7 @@ function createDemoShows() {
       name: 'Klubový koncert',
       venue: 'Mestský klub',
       date: '2027-01-16',
+      slotMinutes: 15,
       songs: [
         {
           id: createId(),
@@ -18,8 +19,8 @@ function createDemoShows() {
           artist: 'Kapela',
           duration: 95,
           cues: [
-            { id: createId(), name: 'Tma, len modrý kontra', time: 0, note: '' },
-            { id: createId(), name: 'Pomalý nábeh bielej', time: 60, note: 'fade 8 s' },
+            { id: createId(), name: 'Tma, len modrý kontra', time: 0, type: 'blackout', note: '' },
+            { id: createId(), name: 'Pomalý nábeh bielej', time: 60, type: 'color', note: 'fade 8 s' },
           ],
         },
         {
@@ -28,9 +29,9 @@ function createDemoShows() {
           artist: 'Kapela',
           duration: 222,
           cues: [
-            { id: createId(), name: 'Červená + jantárová', time: 0, note: '' },
-            { id: createId(), name: 'Hlavy do publika', time: 48, note: 'refrén' },
-            { id: createId(), name: 'Strobo na bicie', time: 180, note: '4 takty' },
+            { id: createId(), name: 'Červená + jantárová', time: 0, type: 'color', note: '' },
+            { id: createId(), name: 'Hlavy do publika', time: 48, type: 'move', note: 'refrén' },
+            { id: createId(), name: 'Strobo na bicie', time: 180, type: 'strobe', note: '4 takty' },
           ],
         },
         {
@@ -39,8 +40,8 @@ function createDemoShows() {
           artist: 'Kapela',
           duration: 258,
           cues: [
-            { id: createId(), name: 'Studená biela', time: 0, note: '' },
-            { id: createId(), name: 'Chase na pixel lištách', time: 95, note: '' },
+            { id: createId(), name: 'Studená biela', time: 0, type: 'color', note: '' },
+            { id: createId(), name: 'Chase na pixel lištách', time: 95, type: 'effect', note: '' },
           ],
         },
         {
@@ -49,8 +50,8 @@ function createDemoShows() {
           artist: 'Kapela',
           duration: 240,
           cues: [
-            { id: createId(), name: 'Blindery', time: 200, note: 'finále' },
-            { id: createId(), name: 'Blackout', time: 238, note: '' },
+            { id: createId(), name: 'Blindery', time: 200, type: 'effect', note: 'finále' },
+            { id: createId(), name: 'Blackout', time: 238, type: 'blackout', note: '' },
           ],
         },
       ],
@@ -60,9 +61,21 @@ function createDemoShows() {
       name: 'Festival – vedľajšia scéna',
       venue: 'Letný festival',
       date: '2027-06-26',
+      slotMinutes: 45,
       songs: [],
     },
   ]
+}
+
+function withDefaults(show) {
+  return {
+    ...show,
+    slotMinutes: show.slotMinutes ?? 60,
+    songs: show.songs.map((song) => ({
+      ...song,
+      cues: song.cues.map((cue) => ({ ...cue, type: cue.type ?? 'other' })),
+    })),
+  }
 }
 
 function loadSaved() {
@@ -70,7 +83,8 @@ function loadSaved() {
     const text = localStorage.getItem(STORAGE_KEY)
     if (!text) return null
     const data = JSON.parse(text)
-    return Array.isArray(data.shows) ? data : null
+    if (!Array.isArray(data.shows)) return null
+    return { shows: data.shows.map(withDefaults), activeShowId: data.activeShowId }
   } catch {
     return null
   }
@@ -100,6 +114,12 @@ export const useShowsStore = defineStore('shows', () => {
   const totalDuration = computed(() =>
     songs.value.reduce((sum, song) => sum + song.duration, 0),
   )
+
+  const slotSeconds = computed(() =>
+    activeShow.value ? activeShow.value.slotMinutes * 60 : 0,
+  )
+
+  const overtime = computed(() => totalDuration.value - slotSeconds.value)
 
   const cueCount = computed(() =>
     songs.value.reduce((sum, song) => sum + song.cues.length, 0),
@@ -206,6 +226,8 @@ export const useShowsStore = defineStore('shows', () => {
     songs,
     timeline,
     totalDuration,
+    slotSeconds,
+    overtime,
     cueCount,
     selectedSong,
     selectShow,
