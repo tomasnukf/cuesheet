@@ -8,7 +8,10 @@ const store = useShowsStore()
 <template>
   <header class="topbar">
     <div class="topbar-inner">
-      <RouterLink :to="{ name: 'shows' }" class="brand">CueSheet</RouterLink>
+      <RouterLink :to="{ name: 'shows' }" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        CueSheet
+      </RouterLink>
 
       <nav class="nav" aria-label="Hlavná navigácia">
         <RouterLink :to="{ name: 'shows' }">Šou</RouterLink>
@@ -17,7 +20,7 @@ const store = useShowsStore()
       </nav>
 
       <p class="topbar-show">
-        Aktívna šou:
+        <span>Aktívna šou</span>
         <strong>{{ store.activeShow ? store.activeShow.name : 'žiadna' }}</strong>
       </p>
     </div>
