@@ -7,6 +7,8 @@ Pre každú šou si zostavíš poradie skladieb, aplikácia vypočíta začiatok
 skladby a celkovú dĺžku, porovná ju s prideleným časom a ku každej skladbe
 si zapíšeš svetelné cue s časom, typom a poznámkou.
 
+**Živá verzia:** https://tomasnukf.github.io/cuesheet/
+
 ## Technológie
 
 - Vue.js 3 (Composition API, `<script setup>`)
@@ -69,3 +71,8 @@ src/
   views/             tri stránky
   assets/main.css    globálne štýly
 ```
+
+## Nasadenie na GitHub Pages
+
+Súbor `.github/workflows/deploy.yml` po každom pushi do vetvy `main` zostaví
+aplikáciu a nasadí ju na GitHub Pages (Settings > Pages > Source: GitHub Actions).
