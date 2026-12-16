@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useShowsStore } from '../stores/shows'
 import { formatTime } from '../utils/time'
@@ -9,6 +9,7 @@ import SectionCard from '../components/SectionCard.vue'
 import ShowCard from '../components/ShowCard.vue'
 import ShowForm from '../components/ShowForm.vue'
 import StatTile from '../components/StatTile.vue'
+import TimelineBar from '../components/TimelineBar.vue'
 
 const store = useShowsStore()
 const router = useRouter()
@@ -16,6 +17,10 @@ const router = useRouter()
 const editedShow = ref(null)
 const showToDelete = ref(null)
 const resetOpen = ref(false)
+
+const segments = computed(() =>
+  store.songs.map((song) => ({ id: song.id, label: song.title, duration: song.duration })),
+)
 
 function saveShow(data) {
   if (editedShow.value) {
@@ -62,9 +67,19 @@ function confirmReset() {
       <StatTile
         label="Dĺžka setlistu"
         :value="store.activeShow ? formatTime(store.totalDuration) : '–'"
+        :tone="store.activeShow && store.overtime > 0 ? 'warn' : 'normal'"
+        :hint="store.activeShow ? `z ${store.activeShow.slotMinutes} min` : ''"
       />
       <StatTile label="Cue spolu" :value="store.activeShow ? store.cueCount : '–'" />
     </div>
+
+    <SectionCard
+      v-if="store.activeShow && store.songs.length > 0"
+      :title="store.activeShow.name"
+      subtitle="Časová os aktívnej šou"
+    >
+      <TimelineBar :segments="segments" :limit="store.slotSeconds" />
+    </SectionCard>
 
     <SectionCard title="Zoznam šou">
       <template #actions>
@@ -93,7 +108,7 @@ function confirmReset() {
 
     <SectionCard
       :title="editedShow ? 'Upraviť šou' : 'Nová šou'"
-      :subtitle="editedShow ? editedShow.name : ''"
+      :subtitle="editedShow ? editedShow.name : 'Pridelený čas je dĺžka, do ktorej sa má setlist zmestiť.'"
     >
       <ShowForm :show="editedShow" @save="saveShow" @cancel="editedShow = null" />
     </SectionCard>
